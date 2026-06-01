@@ -1,237 +1,11 @@
-/* ==========================================================================
-   1. PALETA DE COLORES (VARIABLES DE TU REPOSITORIO ORIGINAL)
-   ========================================================================== */
-:root {
-    --fondo-negro: #000000;
-    --fondo-card: #010409;
-    --azul-neon: #00CCFF;         /* Cambia este acento libremente */
-    --verde-esmeralda: #00f7ff;   /* Cambia este acento libremente */
-    --blanco-puro: #FFFFFF;
-    --gris-hielo: #F4F7F9;
-    --borde: #1d212a;
-}
-
-/* ==========================================================================
-   2. REINICIO TÉCNICO (RESET COMPLETO)
-   ========================================================================== */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background-color: var(--fondo-negro);
-    font-family: 'Lato', sans-serif;
-    color: var(--blanco-puro);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-.pagina-completa {
-    display: flex;
-    min-height: 100vh;
-    width: 100%;
-}
-/* ==========================================================================
-   BLOQUE 3: ESTILOS DE LA BARRA LATERAL CON SCROLLBAR NEÓN OPERATIVA
-   ========================================================================== */
-.menu-lado {
-    width: 300px;
-    background-color: #050811;
-    border-right: 1px solid var(--borde);
-    padding: 30px 15px;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    height: 100vh;
-    z-index: 1000;
-    transition: background-color 0.3s ease, left 0.4s ease;
-}
-
-.menu-lado .logo {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--azul-neon);
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    text-align: center;
-}
-
-.menu-lado .rol {
-    font-size: 0.8rem;
-    color: var(--verde-esmeralda);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 35px;
-    text-align: center;
-    opacity: 0.8;
-}
-
-/* 🌀 CONTENEDOR CON SCROLLBAR NEÓN ACTIVA (¡AQUÍ ESTÁ EL PARCHE!) */
-.navegacion-scroll {
-    flex-grow: 1;
-    overflow-y: auto;
-    padding-right: 8px; /* Espacio para que la barra no pise los iconos */
-    margin-bottom: 20px;
-}
-
-/* 🛠️ Forzar que se vea la barrita de scroll en Google Chrome, Edge y Safari */
-.navegacion-scroll::-webkit-scrollbar {
-    width: 6px; /* Una barrita delgada y elegante */
-    display: block !important; /* Forza a que aparezca */
-}
-
-/* El fondo por donde viaja la barrita */
-.navegacion-scroll::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.01);
-    border-radius: 10px;
-}
-
-/* El indicador que se mueve (La cosita de bajar) */
-.navegacion-scroll::-webkit-scrollbar-thumb {
-    background: rgba(0, 204, 255, 0.2); /* Azul neón sutil de base */
-    border-radius: 10px;
-    border: 1px solid rgba(0, 204, 255, 0.1);
-    transition: background 0.3s ease;
-}
-
-/* Cuando el operador pasa el mouse sobre la barrita, se enciende */
-.navegacion-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--azul-neon); /* Azul encendido */
-    box-shadow: 0 0 10px var(--azul-neon);
-}
-
-/* Soporte de scroll visible para Firefox */
-@supports (scrollbar-width: thin) {
-    .navegacion-scroll {
-        scrollbar-width: thin;
-        scrollbar-color: rgba(0, 204, 255, 0.3) rgba(0, 0, 0, 0.2);
-    }
-}
-
-/* Estructura interna de los links */
-.navegacion-scroll ul { list-style: none; }
-.navegacion-scroll ul li { margin-bottom: 10px; }
-
-.navegacion-scroll ul li a {
-    color: var(--gris-hielo);
-    text-decoration: none;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 20px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-}
-
-.navegacion-scroll ul li a i {
-    font-size: 1.15rem;
-    width: 25px;
-    text-align: center;
-}
-
-/* Hovers */
-.navegacion-scroll ul li a:hover,
-.navegacion-scroll ul li a.active {
-    background-color: rgba(0, 204, 255, 0.04);
-    color: var(--azul-neon);
-    border-color: rgba(0, 204, 255, 0.15);
-    padding-left: 25px;
-}
-
-/* 🚪 BOTÓN DE SALIDA EN LA LISTA */
-.navegacion-scroll ul li.item-logout-lista {
-    margin-top: 35px;
-    border-top: 1px solid var(--borde);
-    padding-top: 15px;
-}
-
-.navegacion-scroll ul li.item-logout-lista a#btn-logout {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.03);
-    border: 1px solid rgba(231, 76, 60, 0.15);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.navegacion-scroll ul li.item-logout-lista a#btn-logout:hover {
-    background-color: #e74c3c;
-    color: #ffffff;
-    border-color: #ef4444;
-    padding-left: 25px;
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
-    transform: translateY(-2px);
-}
-.caja-logout-fija {
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid var(--borde);
-    background-color: #050811;
-    display: flex;
-    justify-content: center;
-}
-
-.caja-logout-fija a#btn-logout {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.03);
-    border: 1px solid rgba(231, 76, 60, 0.15);
-    text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.caja-logout-fija a#btn-logout:hover {
-    background-color: #e74c3c;
-    color: #ffffff;
-    border-color: #ef4444;
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
-    transform: translateY(-2px);
-}
-/* ==========================================================================
-   4. LAYOUT PANEL CENTRAL DINÁMICO
-   ========================================================================== */
-.contenido-centro {
-    margin-left: 300px;
-    width: calc(100% - 300px);
-    padding: 50px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.bloque-encabezado { margin-bottom: 40px; width: 100%; }
-.titulo-pagina { font-family: 'Montserrat', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--blanco-puro); margin-bottom: 10px; }
-.subtitulo-pagina { font-size: 1.1rem; color: #8b949e; }
-
-/* ==========================================================================
-   5. CONTENEDOR OPERATIVO ÚNICO
-   ========================================================================== */
-.flujo-vertical { display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 900px; }
-.caja-config-fila { background-color: var(--fondo-card); border: 1px solid var(--borde); border-radius: 12px; padding: 35px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
-.caja-config-fila h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; margin-bottom: 8px; color: var(--blanco-puro); }
-.descripcion-seccion { font-size: 0.95rem; color: #8b949e; margin-bottom: 25px; }
-
-/* 🎥 MONITOR DE VIDEO STREMAING */
+/* Contenedor del feed de video con badge flotante */
 .contenedor-feed-video {
     position: relative;
     width: 100%;
     margin-bottom: 25px;
 }
 
+/* Badge de estado (DESCONECTADO / TRANSMITIENDO) */
 .badge-estado-streaming {
     position: absolute;
     top: 15px;
@@ -252,6 +26,7 @@ body {
     animation: blinker 1.5s linear infinite;
 }
 
+/* Pantalla negra del sensor (estado inactivo) */
 .pantalla-sensor-black {
     width: 100%;
     height: 380px;
@@ -269,6 +44,7 @@ body {
 
 .pantalla-sensor-black i { font-size: 3.5rem; transition: color 0.3s ease; }
 
+/* Pantalla activa cuando las gafas están conectadas */
 .pantalla-sensor-black.pantalla-activa {
     border-color: var(--azul-neon);
     color: var(--azul-neon);
@@ -276,11 +52,8 @@ body {
     box-shadow: inset 0 0 25px rgba(0, 204, 255, 0.2);
 }
 
-/* ✍️ CONSOLE DE TRADUCCIÓN INTEGRADITA ABAJO */
-.contenedor-salida-traduccion {
-    margin-top: 20px;
-    width: 100%;
-}
+/* Consola de texto traducido */
+.contenedor-salida-traduccion { margin-top: 20px; width: 100%; }
 
 .contenedor-salida-traduccion h4 {
     font-family: 'Montserrat', sans-serif;
@@ -301,57 +74,20 @@ body {
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: inset 0 10px 30px rgba(0,0,0,0.8);
+    box-shadow: inset 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
+/* Indicador "▶" parpadeante */
 .prompt-ia {
     color: var(--verde-esmeralda);
     font-size: 1rem;
     animation: blinker 1.2s linear infinite;
 }
 
-/* Botones de control */
-.bloque-botones-operativos { display: flex; gap: 15px; margin-top: 30px; }
-.btn-accion-neon { padding: 14px 25px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: transparent; transition: all 0.3s ease; }
-.btn-accion-neon:disabled { opacity: 0.3; cursor: not-allowed; border-color: var(--borde) !important; color: #48566a !important; }
+@keyframes blinker { 50% { opacity: 0.3; } }
 
-.btn-azul { color: var(--azul-neon); border: 1px solid var(--azul-neon); }
-.btn-azul:hover:not(:disabled) { background: var(--azul-neon); color: #000; box-shadow: 0 0 15px rgba(0, 204, 255, 0.4); }
-
-.btn-rojo { color: #e74c3c; border: 1px solid #e74c3c; }
-.btn-rojo:hover:not(:disabled) { background: #e74c3c; color: #fff; box-shadow: 0 0 15px rgba(231, 76, 60, 0.4); }
-
-.bordo-azul { border-left: 4px solid var(--azul-neon); }
-
-/* ==========================================================================
-   6. INTERFAZ MODO CLARO Y RESPONSIVE HAMBURGUESA OPACO
-   ========================================================================== */
-body.tema-claro { background-color: #D9E2EC; color: #102A43; }
-body.tema-claro .menu-lado { background-color: #BCCCDC; border-right-color: #9FB3C8; }
-body.tema-claro .menu-lado .logo { color: #0056b3; }
-body.tema-claro .menu-lado .rol { color: #102A43; }
-body.tema-claro .menu-lado nav ul li a { color: #102A43; }
-body.tema-claro .caja-config-fila { background-color: #F0F4F8; border-color: #BCCCDC; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
-body.tema-claro .titulo-pagina, body.tema-claro .caja-config-fila h3, body.tema-claro .contenedor-salida-traduccion h4 { color: #102A43; }
-body.tema-claro .subtitulo-pagina, body.tema-claro .descripcion-seccion { color: #486581; }
+/* Modo claro */
 body.tema-claro .pantalla-sensor-black { background-color: #fff; border-color: #BCCCDC; color: #9FB3C8; }
 body.tema-claro .pantalla-sensor-black.pantalla-activa { background: radial-gradient(circle, rgba(0, 86, 179, 0.03) 0%, #fff 80%); border-color: #0056b3; color: #0056b3; }
 body.tema-claro .consola-texto-neon { background-color: #ffffff; border-color: #BCCCDC; color: #102A43; }
-
-@media (max-width: 900px) {
-    .menu-lado { width: 260px; background-color: #0c1216 !important; left: -260px; transition: left 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0); }
-    .menu-lado.menu-abierto { left: 0; box-shadow: 10px 0 40px rgba(0, 0, 0, 0.8); }
-    body.tema-claro .menu-lado { background-color: #BCCCDC !important; }
-    .contenido-centro { margin-left: 0 !important; width: 100% !important; padding: 90px 20px 30px 20px !important; }
-    
-    .btn-hamburguesa { display: flex; flex-direction: column; justify-content: space-between; width: 45px; height: 40px; background: #010409; border: 1px solid var(--borde); padding: 12px; border-radius: 8px; position: fixed; top: 20px; left: 20px; z-index: 2000; cursor: pointer; }
-    .btn-hamburguesa span { width: 100%; height: 3px; background-color: var(--azul-neon); border-radius: 10px; transition: all 0.3s linear; }
-    .btn-hamburguesa.X-activa span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .btn-hamburguesa.X-activa span:nth-child(2) { opacity: 0; }
-    .btn-hamburguesa.X-activa span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-}
-
-@media (min-width: 901px) { .btn-hamburguesa { display: none !important; } }
-@media (max-width: 600px) { .bloque-botones-operativos { flex-direction: column; } .titulo-pagina { font-size: 2rem; } }
-
-@keyframes blinker { 50% { opacity: 0.3; } }
+body.tema-claro .contenedor-salida-traduccion h4 { color: #102A43; }

@@ -1,229 +1,10 @@
 /* ==========================================================================
-   1. PALETA DE COLORES (VARIABLES DE TU REPOSITORIO ORIGINAL)
+   TEXTO_VOZ.CSS — Solo estilos exclusivos del módulo Texto a Voz
+   Requiere: base.css cargado antes en el HTML
    ========================================================================== */
-:root {
-    --fondo-negro: #000000;
-    --fondo-card: #010409;
-    --azul-neon: #00CCFF;         /* Cambia este acento libremente */
-    --verde-esmeralda: #00f7ff;   /* Cambia este acento libremente */
-    --blanco-puro: #FFFFFF;
-    --gris-hielo: #F4F7F9;
-    --borde: #1d212a;
-}
 
-/* ==========================================================================
-   2. REINICIO TÉCNICO (RESET COMPLETO)
-   ========================================================================== */
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
 
-body {
-    background-color: var(--fondo-negro);
-    font-family: 'Lato', sans-serif;
-    color: var(--blanco-puro);
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-.pagina-completa {
-    display: flex;
-    min-height: 100vh;
-    width: 100%;
-}
-/* ==========================================================================
-   BLOQUE 3: ESTILOS DE LA BARRA LATERAL CON SCROLLBAR NEÓN OPERATIVA
-   ========================================================================== */
-.menu-lado {
-    width: 300px;
-    background-color: #050811;
-    border-right: 1px solid var(--borde);
-    padding: 30px 15px;
-    display: flex;
-    flex-direction: column;
-    position: fixed;
-    height: 100vh;
-    z-index: 1000;
-    transition: background-color 0.3s ease, left 0.4s ease;
-}
-
-.menu-lado .logo {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--azul-neon);
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-    text-align: center;
-}
-
-.menu-lado .rol {
-    font-size: 0.8rem;
-    color: var(--verde-esmeralda);
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-bottom: 35px;
-    text-align: center;
-    opacity: 0.8;
-}
-
-/* 🌀 CONTENEDOR CON SCROLLBAR NEÓN ACTIVA (¡AQUÍ ESTÁ EL PARCHE!) */
-.navegacion-scroll {
-    flex-grow: 1;
-    overflow-y: auto;
-    padding-right: 8px; /* Espacio para que la barra no pise los iconos */
-    margin-bottom: 20px;
-}
-
-/* 🛠️ Forzar que se vea la barrita de scroll en Google Chrome, Edge y Safari */
-.navegacion-scroll::-webkit-scrollbar {
-    width: 6px; /* Una barrita delgada y elegante */
-    display: block !important; /* Forza a que aparezca */
-}
-
-/* El fondo por donde viaja la barrita */
-.navegacion-scroll::-webkit-scrollbar-track {
-    background: rgba(255, 255, 255, 0.01);
-    border-radius: 10px;
-}
-
-/* El indicador que se mueve (La cosita de bajar) */
-.navegacion-scroll::-webkit-scrollbar-thumb {
-    background: rgba(0, 204, 255, 0.2); /* Azul neón sutil de base */
-    border-radius: 10px;
-    border: 1px solid rgba(0, 204, 255, 0.1);
-    transition: background 0.3s ease;
-}
-
-/* Cuando el operador pasa el mouse sobre la barrita, se enciende */
-.navegacion-scroll::-webkit-scrollbar-thumb:hover {
-    background: var(--azul-neon); /* Azul encendido */
-    box-shadow: 0 0 10px var(--azul-neon);
-}
-
-/* Soporte de scroll visible para Firefox */
-@supports (scrollbar-width: thin) {
-    .navegacion-scroll {
-        scrollbar-width: thin;
-        scrollbar-color: rgba(0, 204, 255, 0.3) rgba(0, 0, 0, 0.2);
-    }
-}
-
-/* Estructura interna de los links */
-.navegacion-scroll ul { list-style: none; }
-.navegacion-scroll ul li { margin-bottom: 10px; }
-
-.navegacion-scroll ul li a {
-    color: var(--gris-hielo);
-    text-decoration: none;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 20px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-}
-
-.navegacion-scroll ul li a i {
-    font-size: 1.15rem;
-    width: 25px;
-    text-align: center;
-}
-
-/* Hovers */
-.navegacion-scroll ul li a:hover,
-.navegacion-scroll ul li a.active {
-    background-color: rgba(0, 204, 255, 0.04);
-    color: var(--azul-neon);
-    border-color: rgba(0, 204, 255, 0.15);
-    padding-left: 25px;
-}
-
-/* 🚪 BOTÓN DE SALIDA EN LA LISTA */
-.navegacion-scroll ul li.item-logout-lista {
-    margin-top: 35px;
-    border-top: 1px solid var(--borde);
-    padding-top: 15px;
-}
-
-.navegacion-scroll ul li.item-logout-lista a#btn-logout {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.03);
-    border: 1px solid rgba(231, 76, 60, 0.15);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.navegacion-scroll ul li.item-logout-lista a#btn-logout:hover {
-    background-color: #e74c3c;
-    color: #ffffff;
-    border-color: #ef4444;
-    padding-left: 25px;
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
-    transform: translateY(-2px);
-}
-.caja-logout-fija {
-    margin-top: auto;
-    padding-top: 15px;
-    border-top: 1px solid var(--borde);
-    background-color: #050811;
-    display: flex;
-    justify-content: center;
-}
-
-.caja-logout-fija a#btn-logout {
-    color: #e74c3c;
-    background-color: rgba(231, 76, 60, 0.03);
-    border: 1px solid rgba(231, 76, 60, 0.15);
-    text-decoration: none;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.caja-logout-fija a#btn-logout:hover {
-    background-color: #e74c3c;
-    color: #ffffff;
-    border-color: #ef4444;
-    box-shadow: 0 0 15px rgba(231, 76, 60, 0.5);
-    transform: translateY(-2px);
-}
-/* ==========================================================================
-   4. LAYOUT PANEL CENTRAL DINÁMICO
-   ========================================================================== */
-.contenido-centro {
-    margin-left: 300px;
-    width: calc(100% - 300px);
-    padding: 50px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.bloque-encabezado { margin-bottom: 40px; width: 100%; }
-.titulo-pagina { font-family: 'Montserrat', sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--blanco-puro); margin-bottom: 10px; }
-.subtitulo-pagina { font-size: 1.1rem; color: #8b949e; }
-
-/* ==========================================================================
-   5. CONTENEDORES Y ELEMENTOS DE EXPERIENCIA DE USUARIO (UX)
-   ========================================================================== */
-.flujo-vertical { display: flex; flex-direction: column; gap: 30px; width: 100%; max-width: 900px; }
-.caja-config-fila { background-color: var(--fondo-card); border: 1px solid var(--borde); border-radius: 12px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); }
-
-/* 🔥 NUEVA ENVOLTURA DEL ICONO CENTRAL DE AUDIO */
+/* Círculo animado con icono de audio */
 .contenedor-avatar-audio {
     display: flex;
     flex-direction: column;
@@ -257,7 +38,7 @@ body {
     transition: color 0.3s ease;
 }
 
-/* 🌀 Animación neón interactiva al "Hablar" */
+/* Animación neón cuando está "hablando" */
 .circulo-onda-animada.onda-hablando {
     border-color: var(--verde-esmeralda);
     color: var(--verde-esmeralda);
@@ -265,11 +46,13 @@ body {
     animation: bounceScale 1.2s infinite ease-in-out;
 }
 
-/* TEXTAREA REPOTENCIADO GRANDE */
-.contenedor-input-audio {
-    width: 100%;
-    margin-top: 15px;
+@keyframes bounceScale {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.06); }
 }
+
+/* Área de texto para escribir lo que se va a leer */
+.contenedor-input-audio { width: 100%; margin-top: 15px; }
 
 .contenedor-input-audio label {
     display: block;
@@ -283,7 +66,7 @@ body {
 
 .contenedor-input-audio textarea {
     width: 100%;
-    height: 200px; /* Súper amplio para mejor UX */
+    height: 200px;
     background-color: rgba(0, 0, 0, 0.4);
     border: 1px solid var(--borde);
     border-radius: 8px;
@@ -302,52 +85,9 @@ body {
     box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 204, 255, 0.15);
 }
 
-/* Botones Operativos Neón */
-.bloque-botones-operativos { display: flex; gap: 15px; margin-top: 30px; width: 100%; }
-.btn-accion-neon { padding: 15px 30px; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; background: transparent; transition: all 0.3s ease; }
-.btn-accion-neon:disabled { opacity: 0.25; cursor: not-allowed; border-color: var(--borde) !important; color: #48566a !important; }
-
-.btn-azul { color: var(--azul-neon); border: 1px solid var(--azul-neon); }
-.btn-azul:hover:not(:disabled) { background: var(--azul-neon); color: #000; box-shadow: 0 0 20px rgba(0, 204, 255, 0.4); }
-
-.btn-rojo { color: #e74c3c; border: 1px solid #e74c3c; }
-.btn-rojo:hover:not(:disabled) { background: #e74c3c; color: #fff; box-shadow: 0 0 20px rgba(231, 76, 60, 0.4); }
-
-.bordo-azul { border-left: 4px solid var(--azul-neon); }
-
-/* ==========================================================================
-   6. INTERFAZ MODO CLARO Y RESPONSIVE HAMBURGUESA OPACO
-   ========================================================================== */
-body.tema-claro { background-color: #D9E2EC; color: #102A43; }
-body.tema-claro .menu-lado { background-color: #BCCCDC; border-right-color: #9FB3C8; }
-body.tema-claro .menu-lado .logo { color: #0056b3; }
-body.tema-claro .menu-lado .rol { color: #102A43; }
-body.tema-claro .menu-lado nav ul li a { color: #102A43; }
-body.tema-claro .caja-config-fila { background-color: #F0F4F8; border-color: #BCCCDC; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05); }
-body.tema-claro .titulo-pagina, body.tema-claro .contenedor-input-audio label { color: #102A43; }
-body.tema-claro .subtitulo-pagina, body.tema-claro .estado-reproduccion { color: #486581; }
-body.tema-claro .circulo-onda-animada { background-color: #fff; border-color: #BCCCDC; }
+/* Modo claro */
+body.tema-claro .circulo-onda-animada  { background-color: #fff; border-color: #BCCCDC; }
 body.tema-claro .circulo-onda-animada.onda-hablando { border-color: #10b981; color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
-body.tema-claro textarea { background: #fff; color: #102A43; border-color: #BCCCDC; box-shadow: none; }
-
-@media (max-width: 900px) {
-    .menu-lado { width: 260px; background-color: #0c1216 !important; left: -260px; transition: left 0.4s cubic-bezier(0.77, 0.2, 0.05, 1.0); }
-    .menu-lado.menu-abierto { left: 0; box-shadow: 10px 0 40px rgba(0, 0, 0, 0.8); }
-    body.tema-claro .menu-lado { background-color: #BCCCDC !important; }
-    .contenido-centro { margin-left: 0 !important; width: 100% !important; padding: 90px 20px 30px 20px !important; }
-    
-    .btn-hamburguesa { display: flex; flex-direction: column; justify-content: space-between; width: 45px; height: 40px; background: #010409; border: 1px solid var(--borde); padding: 12px; border-radius: 8px; position: fixed; top: 20px; left: 20px; z-index: 2000; cursor: pointer; }
-    .btn-hamburguesa span { width: 100%; height: 3px; background-color: var(--azul-neon); border-radius: 10px; transition: all 0.3s linear; }
-    .btn-hamburguesa.X-activa span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
-    .btn-hamburguesa.X-activa span:nth-child(2) { opacity: 0; }
-    .btn-hamburguesa.X-activa span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
-}
-
-@media (min-width: 901px) { .btn-hamburguesa { display: none !important; } }
-@media (max-width: 600px) { .bloque-botones-operativos { flex-direction: column; } .titulo-pagina { font-size: 2rem; } }
-
-/* Keyframes para la vibración neón al hablar */
-@keyframes bounceScale {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.06); }
-}
+body.tema-claro .estado-reproduccion  { color: #486581; }
+body.tema-claro .contenedor-input-audio label { color: #102A43; }
+body.tema-claro .contenedor-input-audio textarea { background: #fff; color: #102A43; border-color: #BCCCDC; box-shadow: none; }
